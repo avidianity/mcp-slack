@@ -35,6 +35,21 @@ prefers JSON.
 
 ## Install
 
+### Claude Code plugin
+
+Install the plugin from this repository's marketplace:
+
+```
+/plugin install avidian-slack --marketplace avidianity/mcp-slack
+```
+
+Claude Code asks for your Slack tokens when you enable the plugin.
+It stores them in your system's secure storage, not in `settings.json`.
+Set the bot token, the user token, or both.
+The team ID and the channel allowlist are optional.
+
+### Standalone server
+
 Run directly (no install):
 
 ```bash

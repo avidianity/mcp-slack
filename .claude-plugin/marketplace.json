@@ -1,0 +1,14 @@
+{
+  "name": "avidianity",
+  "description": "Plugins by avidianity.",
+  "owner": {
+    "name": "avidianity",
+    "url": "https://github.com/avidianity"
+  },
+  "plugins": [
+    {
+      "name": "avidian-slack",
+      "source": "./"
+    }
+  ]
+}

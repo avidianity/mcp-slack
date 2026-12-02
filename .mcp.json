@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "slack": {
+      "command": "npx",
+      "args": ["-y", "@avidian/mcp-slack@0.7.0"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${user_config.slack_bot_token}",
+        "SLACK_USER_TOKEN": "${user_config.slack_user_token}",
+        "SLACK_TEAM_ID": "${user_config.slack_team_id}",
+        "SLACK_CHANNEL_IDS": "${user_config.slack_channel_ids}"
+      }
+    }
+  }
+}

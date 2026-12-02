@@ -1,0 +1,40 @@
+{
+  "name": "avidian-slack",
+  "version": "0.7.0",
+  "description": "Read, search, and post in Slack with a bot token, a user token, or both. Returns compact TOON output to save tokens.",
+  "author": {
+    "name": "avidianity",
+    "url": "https://github.com/avidianity"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/avidianity/mcp-slack#readme",
+  "repository": "https://github.com/avidianity/mcp-slack",
+  "keywords": ["slack", "messaging", "chat", "search", "toon"],
+  "userConfig": {
+    "slack_bot_token": {
+      "type": "string",
+      "title": "Slack bot token",
+      "description": "Bot token (xoxb-...). Set this, the user token, or both.",
+      "sensitive": true
+    },
+    "slack_user_token": {
+      "type": "string",
+      "title": "Slack user token",
+      "description": "User token (xoxp-...). Needed for search and for editing or deleting your own messages.",
+      "sensitive": true
+    },
+    "slack_team_id": {
+      "type": "string",
+      "title": "Slack team ID",
+      "description": "Optional. Workspace ID (T...), only for org-level Enterprise Grid tokens."
+    },
+    "slack_channel_ids": {
+      "type": "string",
+      "title": "Channel ID allowlist",
+      "description": "Optional. Comma-separated channel IDs. When set, every channel-scoped call must target one of them."
+    }
+  },
+  "network": {
+    "hosts": ["slack.com", "files.slack.com", "registry.npmjs.org"]
+  }
+}

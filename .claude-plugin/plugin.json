@@ -1,6 +1,6 @@
 {
   "name": "avidian-slack",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Read, search, and post in Slack with a bot token, a user token, or both. Returns compact TOON output to save tokens.",
   "author": {
     "name": "avidianity",

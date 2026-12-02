@@ -31,10 +31,19 @@ for (const runtime of ['node-esm', 'node-cjs', 'bun'] as const) {
     assert(packaged !== undefined);
     const imports =
       runtime === 'node-cjs'
-        ? "const { loadConfig, createServer } = require('@avidian/mcp-slack');"
-        : "import { loadConfig, createServer } from '@avidian/mcp-slack';";
+        ? "const lib = require('@avidian/mcp-slack');"
+        : "import * as lib from '@avidian/mcp-slack';";
+    // Check the whole embedding surface, not only the two calls used below.
     const script = `${imports}
-      const server = createServer(loadConfig({ SLACK_BOT_TOKEN: 'xoxb-test' }));
+      for (const name of ['loadConfig', 'createServer', 'SlackClient', 'startStdio', 'startHttp']) {
+        if (typeof lib[name] !== 'function') throw new Error(name + ' is not exported');
+      }
+      if (JSON.stringify(lib.OUTPUT_FORMATS) !== '["toon","json"]') {
+        throw new Error('OUTPUT_FORMATS is not exported');
+      }
+      if (!(new lib.SlackAuthError('x') instanceof Error)) throw new Error('SlackAuthError');
+      if (!(new lib.SlackApiError('x') instanceof Error)) throw new Error('SlackApiError');
+      const server = lib.createServer(lib.loadConfig({ SLACK_BOT_TOKEN: 'xoxb-test' }));
       if (server === undefined) throw new Error('Server creation failed');
       process.stdout.write('ready');`;
     const command = runtime === 'bun' ? process.execPath : 'node';
